@@ -105,6 +105,10 @@ if __name__ == "__main__":
     for user, stats in output.items():
         print(f"User {user}: {stats}")
 
+
+        """(b) Your output for this data, plus 3–4 sentences explaining any decisions you
+        had to make along the way."""
+
         """
         User a: {'sessions': 2, 'avg_duration_minutes': 3.5}
         User b: {'sessions': 2, 'avg_duration_minutes': 0.0}
