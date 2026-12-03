@@ -104,3 +104,19 @@ if __name__ == "__main__":
     output = sessionize_events(events)
     for user, stats in output.items():
         print(f"User {user}: {stats}")
+
+        """
+        User a: {'sessions': 2, 'avg_duration_minutes': 3.5}
+        User b: {'sessions': 2, 'avg_duration_minutes': 0.0}
+        User c: {'sessions': 1, 'avg_duration_minutes': 0.0}
+        User e: {'sessions': 1, 'avg_duration_minutes': 0.0}
+        
+        The data had mixed timestamp formats and wasn't in order,
+        so I converted everything to UTC epoch seconds and sorted each user's events before checking gaps.
+        I split sessions only when the gap is strictly more than 30 minutes (exactly 30 stays in the same session), 
+        counted single-event sessions as 0 minutes, and dropped user d entirely since "not-a-date" can't be parsed and leaves them with no valid events. 
+        After reviewing my first version, I hardened the parser so it rejects nan/inf (which float() accepts but would silently break the sorting),
+        ignores booleans, catches overflow errors, and converts millisecond/microsecond timestamps to seconds. 
+        I also added from __future__ import annotations so the type hints don't crash on older Python versions, 
+        and I'd switch to a single-pass streaming version if this had to handle much bigger data, as long as events arrive in order.
+        """
