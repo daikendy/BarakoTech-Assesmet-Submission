@@ -1,6 +1,6 @@
 # BarakoTech-Assesmet-Submission
 
-**Answers:** Q1 code is in `Main.py` and Q2 code is in `discount.py`, each with its written answer in the top docstring. The same answers are repeated below, along with Q3 and Q4.
+**Answers:** Q1 code is in `Main.py` and Q2 code is in `SecondQuestion.py`, each with its written answer in the bottom docstring. The same answers are repeated below, along with Q3 and Q4.
 
 ---
 
